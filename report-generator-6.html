@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Office Report Generator</title>
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIk9mZmljZSBSZXBvcnQgR2VuZXJhdG9yIiwgInNob3J0X25hbWUiOiAiUmVwb3J0R2VuIiwgImRlc2NyaXB0aW9uIjogIk9mZmxpbmUgb2ZmaWNpYWwgcmVwb3J0IGdlbmVyYXRvciAoSW5jb21lLCBMZWdhbCBIZWlyLCBNZWRpY2FsLCBEZXBlbmRlbmN5KSIsICJzdGFydF91cmwiOiAiLiIsICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLCAiYmFja2dyb3VuZF9jb2xvciI6ICIjZjRmNmY5IiwgInRoZW1lX2NvbG9yIjogIiMxZTNhNWYiLCAib3JpZW50YXRpb24iOiAicG9ydHJhaXQtcHJpbWFyeSIsICJpY29ucyI6IFt7InNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MGlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY2lJSFpwWlhkQ2IzZzlJakFnTUNBeE9USWdNVGt5SWo0S1BISmxZM1FnZDJsa2RHZzlJakU1TWlJZ2FHVnBaMmgwUFNJeE9USWlJSEo0UFNJeU9DSWdabWxzYkQwaUl6RmxNMkUxWmlJdlBnbzhZMmx5WTJ4bElHTjRQU0k1TmlJZ1kzazlJamsySWlCeVBTSTJNaUlnWm1sc2JEMGlibTl1WlNJZ2MzUnliMnRsUFNJallUazRNakpqSWlCemRISnZhMlV0ZDJsa2RHZzlJallpTHo0S1BIUmxlSFFnZUQwaU9UWWlJSGs5SWpFeE9DSWdabTl1ZEMxbVlXMXBiSGs5SWtkbGIzSm5hV0VzSUhObGNtbG1JaUJtYjI1MExYTnBlbVU5SWprd0lpQm1iMjUwTFhkbGFXZG9kRDBpTnpBd0lpQm1hV3hzUFNJalptWm1abVptSWlCMFpYaDBMV0Z1WTJodmNqMGliV2xrWkd4bElqNVNQQzkwWlhoMFBnbzhMM04yWno0PSIsICJzaXplcyI6ICIxOTJ4MTkyIiwgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIsICJwdXJwb3NlIjogImFueSJ9LCB7InNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MGlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY2lJSFpwWlhkQ2IzZzlJakFnTUNBeE9USWdNVGt5SWo0S1BISmxZM1FnZDJsa2RHZzlJakU1TWlJZ2FHVnBaMmgwUFNJeE9USWlJSEo0UFNJeU9DSWdabWxzYkQwaUl6RmxNMkUxWmlJdlBnbzhZMmx5WTJ4bElHTjRQU0k1TmlJZ1kzazlJamsySWlCeVBTSTJNaUlnWm1sc2JEMGlibTl1WlNJZ2MzUnliMnRsUFNJallUazRNakpqSWlCemRISnZhMlV0ZDJsa2RHZzlJallpTHo0S1BIUmxlSFFnZUQwaU9UWWlJSGs5SWpFeE9DSWdabTl1ZEMxbVlXMXBiSGs5SWtkbGIzSm5hV0VzSUhObGNtbG1JaUJtYjI1MExYTnBlbVU5SWprd0lpQm1iMjUwTFhkbGFXZG9kRDBpTnpBd0lpQm1hV3hzUFNJalptWm1abVptSWlCMFpYaDBMV0Z1WTJodmNqMGliV2xrWkd4bElqNVNQQzkwWlhoMFBnbzhMM04yWno0PSIsICJzaXplcyI6ICI1MTJ4NTEyIiwgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIsICJwdXJwb3NlIjogImFueSBtYXNrYWJsZSJ9XX0=">
+<meta name="theme-color" content="#1e3a5f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ReportGen">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj4KPHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIHJ4PSIyOCIgZmlsbD0iIzFlM2E1ZiIvPgo8Y2lyY2xlIGN4PSI5NiIgY3k9Ijk2IiByPSI2MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTk4MjJjIiBzdHJva2Utd2lkdGg9IjYiLz4KPHRleHQgeD0iOTYiIHk9IjExOCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjkwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5SPC90ZXh0Pgo8L3N2Zz4=">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj4KPHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIHJ4PSIyOCIgZmlsbD0iIzFlM2E1ZiIvPgo8Y2lyY2xlIGN4PSI5NiIgY3k9Ijk2IiByPSI2MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTk4MjJjIiBzdHJva2Utd2lkdGg9IjYiLz4KPHRleHQgeD0iOTYiIHk9IjExOCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjkwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5SPC90ZXh0Pgo8L3N2Zz4=">
+<style>
+  :root{
+    --navy:#1e3a5f;
+    --navy-dark:#132840;
+    --maroon:#8b2635;
+    --paper:#ffffff;
+    --ink:#1c1c1c;
+    --line:#c9cfd8;
+    --panel:#f4f6f9;
+    --panel-edge:#dfe4ec;
+    --gold:#a9822c;
+    --ok:#2e6b3e;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--panel);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;}
+  h1,h2,h3{font-family:"Segoe UI",Arial,sans-serif;margin:0;}
+
+  /* ---------- App shell ---------- */
+  .topbar{
+    background:linear-gradient(180deg,var(--navy),var(--navy-dark));
+    color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;
+    box-shadow:0 2px 6px rgba(0,0,0,.25);position:sticky;top:0;z-index:50;
+  }
+  .topbar .brand{display:flex;align-items:center;gap:10px;}
+  .brand .mark{width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--gold);font-size:15px;flex:none;}
+  .brand h1{font-size:16px;font-weight:600;letter-spacing:.3px;}
+  .brand p{margin:0;font-size:11px;color:#c7d3e3;}
+  .topbar .actions{display:flex;gap:8px;}
+  .topbar button{cursor:pointer;}
+
+  .layout{display:flex;gap:16px;padding:16px;align-items:flex-start;max-width:1500px;margin:0 auto;}
+  .col-form{flex:1 1 480px;min-width:340px;max-width:560px;display:flex;flex-direction:column;gap:12px;}
+  .col-preview{flex:1 1 640px;min-width:340px;display:flex;flex-direction:column;align-items:center;gap:10px;position:sticky;top:70px;}
+
+  .mobile-tabs{display:none;gap:6px;padding:0 16px 8px;}
+  .mobile-tabs button{flex:1;padding:9px;border-radius:8px;border:1px solid var(--panel-edge);background:#fff;font-weight:600;font-size:13px;}
+  .mobile-tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+
+  .card{background:#fff;border:1px solid var(--panel-edge);border-radius:10px;padding:14px 16px;}
+  .card h2{font-size:13px;text-transform:none;color:var(--navy);border-bottom:1px solid var(--panel-edge);padding-bottom:8px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+  .card h2 .hint{font-size:11px;font-weight:400;color:#78829a;}
+
+  label{display:block;font-size:12.5px;font-weight:600;color:#3a4356;margin-bottom:4px;}
+  .field{margin-bottom:10px;}
+  .field small.note{display:block;font-size:11px;color:#8892a4;margin-top:3px;font-weight:400;}
+  input[type=text],input[type=date],input[type=number],select,textarea{
+    width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:6px;font-size:13.5px;font-family:inherit;background:#fff;color:var(--ink);
+  }
+  textarea{resize:vertical;min-height:60px;}
+  input:focus,select:focus,textarea:focus{outline:2px solid #9fb7d6;outline-offset:0;border-color:var(--navy);}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+  .withmic{display:flex;gap:6px;align-items:flex-start;}
+  .withmic > div{flex:1;}
+  .mic-btn{flex:none;width:34px;height:34px;margin-top:19px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;}
+  .mic-btn.listening{background:var(--maroon);color:#fff;border-color:var(--maroon);animation:pulse 1s infinite;}
+  @keyframes pulse{0%{opacity:1}50%{opacity:.55}100%{opacity:1}}
+  .field .withmic .mic-btn{margin-top:0;}
+
+  .btn{padding:8px 14px;border-radius:7px;border:1px solid var(--navy);background:var(--navy);color:#fff;font-size:13px;font-weight:600;cursor:pointer;}
+  .btn:hover{background:var(--navy-dark);}
+  .btn.secondary{background:#fff;color:var(--navy);}
+  .btn.secondary:hover{background:#eef2f8;}
+  .btn.danger{background:#fff;color:var(--maroon);border-color:var(--maroon);}
+  .btn.danger:hover{background:#fdf1f2;}
+  .btn.small{padding:5px 10px;font-size:12px;}
+  .btn:disabled{opacity:.5;cursor:not-allowed;}
+
+  table.editor{width:100%;border-collapse:collapse;font-size:12.5px;}
+  table.editor th{background:var(--panel);border:1px solid var(--panel-edge);padding:5px 4px;font-size:11px;color:#4a5468;white-space:nowrap;}
+  table.editor td{border:1px solid var(--panel-edge);padding:3px;}
+  table.editor td input{border:none;padding:5px 4px;font-size:12.5px;width:100%;background:transparent;}
+  table.editor td input:focus{outline:1.5px solid #9fb7d6;border-radius:3px;}
+  .rm-col{background:none;border:none;color:var(--maroon);cursor:pointer;font-size:12px;margin-left:3px;}
+  .rm-row{background:none;border:none;color:var(--maroon);cursor:pointer;font-size:15px;}
+  .table-wrap{overflow-x:auto;}
+  .col-toggles{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0;font-size:12.5px;color:#3a4356;}
+  .col-toggles label{display:flex;align-items:center;gap:5px;font-weight:500;margin:0;}
+  .addcol-row{display:flex;gap:6px;margin-top:8px;}
+  .addcol-row input{flex:1;}
+
+  .upload-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+  .thumb{width:74px;height:50px;border:1px dashed var(--line);border-radius:6px;object-fit:contain;background:#fafbfc;}
+  .thumb.empty{display:flex;align-items:center;justify-content:center;font-size:10px;color:#a3abbb;text-align:center;}
+  .file-label{display:inline-block;padding:6px 10px;border:1px solid var(--line);border-radius:6px;font-size:12px;cursor:pointer;background:#fff;}
+  .file-label:hover{background:#f0f3f8;}
+
+  .footer-note{font-size:11px;color:#8892a4;line-height:1.5;}
+  .status-msg{font-size:12.5px;padding:8px 10px;border-radius:6px;margin-top:8px;}
+  .status-msg.ok{background:#e9f6ec;color:var(--ok);border:1px solid #c6e6cd;}
+  .status-msg.warn{background:#fdf3e3;color:#8a5a10;border:1px solid #f2dcae;}
+
+  /* ---------- A4 preview (matches plain office-memo style) ---------- */
+  .zoom-controls{display:flex;gap:6px;align-items:center;font-size:12px;color:#5b6478;}
+  #a4-shell{width:210mm;max-width:100%;transform-origin:top center;}
+  .sheet{
+    background:var(--paper);width:210mm;min-height:297mm;padding:20mm 18mm;
+    box-shadow:0 4px 18px rgba(0,0,0,.18);font-family:Georgia,'Times New Roman',serif;color:#161616;
+    position:relative;
+  }
+  .doc-head{text-align:center;margin-bottom:7mm;}
+  .doc-head .office{font-size:20px;font-weight:700;font-style:italic;color:#1a2c4e;letter-spacing:.2px;}
+  .doc-head hr.hr1{border:none;border-top:1.4px solid #222;margin:5mm 0 0;}
+  .doc-title-block{text-align:center;margin-bottom:6mm;}
+  .doc-title-block .kind{font-size:14.5px;font-weight:700;font-style:italic;}
+  .doc-title-block .who{font-size:14px;font-weight:700;font-style:italic;margin-top:1mm;}
+  .doc-title-block hr.hr2{border:none;border-top:1.4px solid #222;margin:5mm 0 0;}
+  .doc-body p{font-size:13.5px;line-height:1.8;text-align:left;margin:0 0 5mm;}
+  .doc-extra{font-size:12.8px;line-height:1.7;margin:-2mm 0 5mm;}
+  .doc-extra div{margin-bottom:1.5px;}
+  table.doc-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:0 0 6mm;}
+  table.doc-table th,table.doc-table td{border:1px solid #333;padding:5px 6px;text-align:left;vertical-align:top;}
+  table.doc-table th{font-weight:700;text-align:center;}
+  table.doc-table td.num{text-align:center;}
+  table.doc-table td{height:9mm;}
+  .doc-conclusion{font-size:13.5px;line-height:1.8;margin:0 0 3mm;}
+  .sign-block{display:flex;justify-content:flex-end;margin-top:2mm;font-size:12.5px;}
+  .sign-block .auth{text-align:center;min-width:52mm;}
+  .sign-block .auth img.sig{max-height:16mm;max-width:50mm;display:block;margin:0 auto 2px;}
+  .sign-block .auth img.seal{max-height:20mm;max-width:20mm;display:block;margin:1px auto;opacity:.9;}
+  .sign-block .auth .name{font-weight:700;font-size:12.5px;}
+  .sign-block .auth .desig{font-style:italic;font-size:13px;margin-top:1mm;}
+  .sign-block .auth .desig-line{border-top:1px solid #333;width:40mm;margin:2px auto 0;}
+
+  @media (max-width: 980px){
+    .layout{flex-direction:column;padding:10px;}
+    .col-preview{position:static;width:100%;}
+    .col-form,.col-preview{max-width:100%;}
+    .mobile-tabs{display:flex;}
+    .col-form.hide-m,.col-preview.hide-m{display:none;}
+    #a4-shell{width:100%;}
+    .sheet{width:100%;min-height:auto;padding:6mm;}
+    .row2,.row3{grid-template-columns:1fr;}
+  }
+
+  @media print{
+    body *{visibility:hidden;}
+    #printArea, #printArea *{visibility:visible;}
+    #printArea{position:absolute;left:0;top:0;width:100%;}
+    .sheet{box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="mark">R</div>
+    <div>
+      <h1>Office Report Generator</h1>
+      <p>Runs fully offline &middot; data stays on this device</p>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn secondary" id="settingsBtn" type="button">⚙ Office &amp; Signature Setup</button>
+  </div>
+</div>
+
+<div class="mobile-tabs">
+  <button id="tabFormBtn" class="active" type="button">📝 Edit</button>
+  <button id="tabPreviewBtn" type="button">📄 Preview</button>
+</div>
+
+<div class="layout">
+
+  <!-- ============ FORM COLUMN ============ -->
+  <div class="col-form" id="colForm">
+
+    <div class="card" id="settingsCard" style="display:none;">
+      <h2>Office &amp; Signature Setup <span class="hint">saved on this device, reused every time</span></h2>
+      <div class="field"><label>Heading: Office of the Patwari Halqa —</label>
+        <input type="text" id="s_villageName" placeholder="Village name, e.g. Yaripora">
+        <small class="note">The report heading will read "Office of the Patwari Halqa <span id="headingPreview">___</span>".</small>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Signing Officer's Name (optional)</label>
+          <input type="text" id="s_officerName" placeholder="e.g. Ghulam Nabi (leave blank if not needed)">
+        </div>
+        <div class="field"><label>Designation printed under signature</label>
+          <input type="text" id="s_designation" placeholder="e.g. Patwari Halqa">
+        </div>
+      </div>
+      <div class="field">
+        <label>Signature Image</label>
+        <div class="upload-row">
+          <img id="sigThumb" class="thumb empty" alt="signature preview">
+          <label class="file-label">Upload<input type="file" accept="image/*" id="sigFile" style="display:none;"></label>
+          <button class="btn small danger" type="button" id="sigClear">Remove</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Office Seal / Stamp Image (optional)</label>
+        <div class="upload-row">
+          <img id="sealThumb" class="thumb empty" alt="seal preview">
+          <label class="file-label">Upload<input type="file" accept="image/*" id="sealFile" style="display:none;"></label>
+          <button class="btn small danger" type="button" id="sealClear">Remove</button>
+        </div>
+      </div>
+      <p class="footer-note">Saved in this browser's local storage only — nothing is uploaded anywhere. Once saved, they are automatically added to every report you generate on this device.</p>
+    </div>
+
+    <div class="card">
+      <h2>1. Report Type</h2>
+      <div class="field">
+        <select id="reportType"></select>
+      </div>
+      <div class="field" id="customTitleField" style="display:none;">
+        <label>Report Title</label>
+        <input type="text" id="customTitle" placeholder="e.g. RESIDENCE REPORT">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Applicant / Case Details</h2>
+      <div class="field withmic">
+        <div><label>Applicant's Full Name</label><input type="text" id="a_name"></div>
+        <button class="mic-btn" data-target="a_name" type="button" title="Speak">🎤</button>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Relation Type</label>
+          <select id="a_parentageLabel">
+            <option>S/o</option><option>D/o</option><option>W/o</option><option>H/o</option>
+          </select>
+        </div>
+        <div class="field withmic">
+          <div><label>Father's / Husband's Name</label><input type="text" id="a_parentage"></div>
+          <button class="mic-btn" data-target="a_parentage" type="button" title="Speak">🎤</button>
+        </div>
+      </div>
+      <div class="field"><label>Village / Ward</label><input type="text" id="a_village"></div>
+      <div id="extraFields"></div>
+    </div>
+
+    <div class="card">
+      <h2>3. Family / Case Details Table</h2>
+      <div class="col-toggles" id="colToggles"></div>
+      <div class="table-wrap">
+        <table class="editor" id="famTable">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn small secondary" id="addRowBtn" type="button">+ Add Person</button>
+      </div>
+      <div class="addcol-row">
+        <input type="text" id="newColName" placeholder="Custom column name (e.g. Aadhaar No.)">
+        <button class="btn small secondary" id="addColBtn" type="button">+ Add Column</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Closing Line <span class="hint">editable</span></h2>
+      <div class="field withmic">
+        <div><textarea id="footnote" rows="3"></textarea></div>
+        <button class="mic-btn" data-target="footnote" type="button" title="Speak">🎤</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5. Generate</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn" id="pdfBtn" type="button">⬇ Download PDF</button>
+        <button class="btn secondary" id="printBtn" type="button">🖨 Print</button>
+        <button class="btn danger" id="resetBtn" type="button">Reset Form</button>
+      </div>
+      <div id="statusMsg"></div>
+    </div>
+
+  </div>
+
+  <!-- ============ PREVIEW COLUMN ============ -->
+  <div class="col-preview" id="colPreview">
+    <div class="zoom-controls">
+      <span>Zoom</span>
+      <button class="btn small secondary" id="zoomOut" type="button">−</button>
+      <span id="zoomLevel">100%</span>
+      <button class="btn small secondary" id="zoomIn" type="button">+</button>
+    </div>
+    <div id="a4-shell">
+      <div class="sheet" id="printArea">
+        <div id="sheetInner"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- jsPDF + autoTable (loaded once; app falls back to browser Print if offline on first run) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+<script>
+(function(){
+"use strict";
+
+/* ===================== COLUMN LIBRARY ===================== */
+/* Reusable column definitions. Each report type below picks which of
+   these it needs by default; the user can still toggle optional ones
+   on/off or add brand-new custom columns. */
+function col(key,label,opts){ return Object.assign({key,label,enabled:true},opts||{}); }
+
+/* ===================== REPORT TYPE DEFINITIONS ===================== */
+const REPORT_TYPES = {
+  income: {
+    label: "Income Report",
+    kind: "Income Report of;",
+    intro: ()=> "As reported by concerned Lumberdar / Chowkidar, it was found that family details of the applicant are as mentioned below.",
+    subtitle: (a)=> subtitleFromApplicant(a),
+    extraFields: [],
+    columns: [
+      col("name","Name of Family Member",{locked:true}),
+      col("relation","Relation with HOF",{locked:true}),
+      col("age","Age",{toggleable:true,enabled:false}),
+      col("occupation","Occupation",{locked:true}),
+      col("income","Monthly Income",{locked:true}),
+      col("remarks","Remarks",{toggleable:true,enabled:false})
+    ],
+    conclusion: "As such the monthly income of the family is around ______/=. Hence submitted for further N/A;"
+  },
+  legalheir: {
+    label: "Legal Heir Report",
+    kind: "Legal Heir Report of;",
+    intro: (s)=>{
+      const rel = s.extra.deceasedRelation || "________";
+      const dName = s.extra.deceasedName || "________";
+      const dod = s.extra.dateOfDeath ? fmtDate(s.extra.dateOfDeath) : "____________";
+      return `The ${rel} of the applicant namely ${dName} has expired on ${dod} as per uploaded death certificate, and as reported by Lumberdar / Chowkidar, the details of the legal heirs of the deceased are as mentioned below.`;
+    },
+    subtitle: (a,s)=>{
+      const name = s.extra.deceasedName || "________";
+      const par = s.extra.deceasedParentage ? (", " + s.extra.deceasedParentage) : "";
+      const vill = a.village ? (", R/o " + a.village) : "";
+      return `(${name}${par}${vill})`;
+    },
+    extraFields: [
+      {id:"deceasedName", label:"Name of Deceased"},
+      {id:"deceasedParentage", label:"Deceased's Parentage (e.g. S/o Mohd Iqbal)"},
+      {id:"deceasedRelation", label:"Deceased's Relation to Applicant (e.g. Husband, Father)"},
+      {id:"dateOfDeath", label:"Date of Death", type:"date"}
+    ],
+    columns: [
+      col("name","Name",{locked:true}),
+      col("age","Age",{locked:true}),
+      col("relation","Relationship with the Deceased",{locked:true}),
+      col("marital","Marital Status",{locked:true}),
+      col("remarks","Remarks",{toggleable:true,enabled:false})
+    ],
+    conclusion: "Hence submitted for further N/A;"
+  },
+  medical: {
+    label: "Medical Report",
+    kind: "Medical Report of;",
+    intro: ()=> "As reported after examination / local enquiry, the medical details of the applicant are as mentioned below.",
+    subtitle: (a)=> subtitleFromApplicant(a),
+    extraFields: [
+      {id:"diagnosis", label:"Diagnosis / Nature of Illness"},
+      {id:"doctorName", label:"Examining Doctor's Name"},
+      {id:"hospital", label:"Hospital / Institution"},
+      {id:"disabilityPercent", label:"Disability % (if applicable)"}
+    ],
+    columns: [
+      col("name","Name of Family Member",{locked:true}),
+      col("relation","Relation with HOF",{locked:true}),
+      col("age","Age",{toggleable:true,enabled:true}),
+      col("occupation","Occupation",{toggleable:true,enabled:false}),
+      col("income","Monthly Income",{toggleable:true,enabled:false}),
+      col("remarks","Remarks",{toggleable:true,enabled:true})
+    ],
+    conclusion: "Hence submitted for further N/A;"
+  },
+  dependency: {
+    label: "Dependency Report",
+    kind: "Dependency Report of;",
+    intro: ()=> "As reported by concerned Lumberdar / Chowkidar, it was found that the following person(s) are dependent on the applicant, as mentioned below.",
+    subtitle: (a)=> subtitleFromApplicant(a),
+    extraFields: [
+      {id:"sponsorName", label:"Name of Sponsor / Employee"},
+      {id:"employer", label:"Employer / Department"}
+    ],
+    columns: [
+      col("name","Name of Family Member",{locked:true}),
+      col("relation","Relation with HOF",{locked:true}),
+      col("age","Age",{toggleable:true,enabled:false}),
+      col("occupation","Occupation",{locked:true}),
+      col("income","Monthly Income",{locked:true}),
+      col("remarks","Remarks",{toggleable:true,enabled:false})
+    ],
+    conclusion: "Hence submitted for further N/A;"
+  },
+  custom: {
+    label: "Custom / Other Report",
+    kind: "Report of;",
+    intro: ()=> "As reported by concerned Lumberdar / Chowkidar / local enquiry, the details of the applicant are as mentioned below.",
+    subtitle: (a)=> subtitleFromApplicant(a),
+    extraFields: [],
+    columns: [
+      col("name","Name of Family Member",{locked:true}),
+      col("relation","Relation with HOF",{locked:true}),
+      col("age","Age",{toggleable:true,enabled:false}),
+      col("occupation","Occupation",{toggleable:true,enabled:true}),
+      col("income","Monthly Income",{toggleable:true,enabled:true}),
+      col("remarks","Remarks",{toggleable:true,enabled:false})
+    ],
+    conclusion: "Hence submitted for further N/A;"
+  }
+};
+
+function subtitleFromApplicant(a){
+  const par = a.parentage ? (", " + a.parentageLabel + " " + a.parentage) : "";
+  const vill = a.village ? (", R/o " + a.village) : "";
+  return `(${a.name || "________"}${par}${vill})`;
+}
+
+/* ===================== STATE ===================== */
+let state = {
+  reportType: "income",
+  customTitle: "",
+  applicant: {name:"", parentageLabel:"S/o", parentage:"", village:""},
+  extra: {},
+  columns: cloneCols("income"),
+  rows: [ blankRow() ],
+  footnote: REPORT_TYPES.income.conclusion
+};
+
+let settings = loadSettings();
+
+function cloneCols(type){ return JSON.parse(JSON.stringify(REPORT_TYPES[type].columns)); }
+function blankRow(){ return {values:{}}; }
+
+function loadSettings(){
+  try{
+    const raw = localStorage.getItem("rg_settings_v1");
+    return raw ? JSON.parse(raw) : {villageName:"", officerName:"", designation:"", signature:"", seal:""};
+  }catch(e){ return {villageName:"", officerName:"", designation:"", signature:"", seal:""}; }
+}
+function saveSettings(){
+  localStorage.setItem("rg_settings_v1", JSON.stringify(settings));
+}
+
+/* ===================== DOM REFS ===================== */
+const $ = (id)=>document.getElementById(id);
+
+/* ---------- Settings panel ---------- */
+$("settingsBtn").addEventListener("click", ()=>{
+  const el = $("settingsCard");
+  el.style.display = el.style.display === "none" ? "block" : "none";
+});
+$("s_villageName").addEventListener("input", e=>{
+  settings.villageName=e.target.value; saveSettings();
+  $("headingPreview").textContent = settings.villageName || "___";
+  renderPreview();
+});
+$("s_officerName").addEventListener("input", e=>{settings.officerName=e.target.value; saveSettings(); renderPreview();});
+$("s_designation").addEventListener("input", e=>{settings.designation=e.target.value; saveSettings(); renderPreview();});
+
+function resizeImageFile(file, maxW, maxH, quality, cb){
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    const img = new Image();
+    img.onload = function(){
+      let w = img.width, h = img.height;
+      const ratio = Math.min(maxW/w, maxH/h, 1);
+      w = Math.round(w*ratio); h = Math.round(h*ratio);
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0,0,w,h);
+      ctx.drawImage(img,0,0,w,h);
+      cb(canvas.toDataURL("image/jpeg", quality));
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function refreshThumb(imgEl, dataUrl){
+  if(dataUrl){ imgEl.src = dataUrl; imgEl.classList.remove("empty"); }
+  else { imgEl.removeAttribute("src"); imgEl.classList.add("empty"); imgEl.textContent="No image"; }
+}
+
+$("sigFile").addEventListener("change", e=>{
+  const f = e.target.files[0]; if(!f) return;
+  resizeImageFile(f, 400, 160, 0.72, (url)=>{ settings.signature=url; saveSettings(); refreshThumb($("sigThumb"), url); renderPreview(); });
+});
+$("sealFile").addEventListener("change", e=>{
+  const f = e.target.files[0]; if(!f) return;
+  resizeImageFile(f, 260, 260, 0.72, (url)=>{ settings.seal=url; saveSettings(); refreshThumb($("sealThumb"), url); renderPreview(); });
+});
+$("sigClear").addEventListener("click", ()=>{ settings.signature=""; saveSettings(); refreshThumb($("sigThumb"),""); renderPreview(); });
+$("sealClear").addEventListener("click", ()=>{ settings.seal=""; saveSettings(); refreshThumb($("sealThumb"),""); renderPreview(); });
+
+/* ---------- Report type select ---------- */
+const typeSelect = $("reportType");
+Object.keys(REPORT_TYPES).forEach(k=>{
+  const opt = document.createElement("option");
+  opt.value = k; opt.textContent = REPORT_TYPES[k].label;
+  typeSelect.appendChild(opt);
+});
+typeSelect.value = state.reportType;
+typeSelect.addEventListener("change", ()=>{
+  const hasData = state.rows.some(r=>Object.values(r.values).some(v=>v)) ;
+  if(hasData && !confirm("Switching report type resets the family/case table (columns differ per report type). Continue?")){
+    typeSelect.value = state.reportType;
+    return;
+  }
+  state.reportType = typeSelect.value;
+  state.extra = {};
+  state.columns = cloneCols(state.reportType);
+  state.rows = [blankRow()];
+  state.footnote = REPORT_TYPES[state.reportType].conclusion;
+  $("footnote").value = state.footnote;
+  $("customTitleField").style.display = state.reportType === "custom" ? "block" : "none";
+  renderExtraFields();
+  renderTable();
+  renderPreview();
+});
+$("customTitle").addEventListener("input", e=>{ state.customTitle = e.target.value; renderPreview(); });
+
+function renderExtraFields(){
+  const container = $("extraFields");
+  container.innerHTML = "";
+  const def = REPORT_TYPES[state.reportType];
+  def.extraFields.forEach(f=>{
+    const wrap = document.createElement("div");
+    wrap.className = "field";
+    const label = document.createElement("label");
+    label.textContent = f.label;
+    const input = document.createElement("input");
+    input.type = f.type === "date" ? "date" : "text";
+    input.value = state.extra[f.id] || "";
+    input.addEventListener("input", ()=>{ state.extra[f.id] = input.value; renderPreview(); });
+    wrap.appendChild(label); wrap.appendChild(input);
+    container.appendChild(wrap);
+  });
+}
+
+/* ---------- Applicant fields ---------- */
+["a_name","a_parentage","a_village"].forEach(id=>{
+  $(id).addEventListener("input", ()=>{
+    const key = id.slice(2);
+    state.applicant[key] = $(id).value;
+    renderPreview();
+  });
+});
+$("a_parentageLabel").addEventListener("change", ()=>{ state.applicant.parentageLabel = $("a_parentageLabel").value; renderPreview(); });
+
+/* ---------- Family / case table ---------- */
+function renderColToggles(){
+  const wrap = $("colToggles");
+  wrap.innerHTML = "";
+  state.columns.filter(c=>c.toggleable).forEach(c=>{
+    const lab = document.createElement("label");
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = c.enabled;
+    cb.addEventListener("change", ()=>{ c.enabled = cb.checked; renderTable(); renderPreview(); });
+    lab.appendChild(cb);
+    lab.appendChild(document.createTextNode("Include " + c.label));
+    wrap.appendChild(lab);
+  });
+}
+
+function visibleColumns(){
+  return state.columns.filter(c=> c.enabled !== false);
+}
+
+function renderTable(){
+  const thead = document.querySelector("#famTable thead");
+  const tbody = document.querySelector("#famTable tbody");
+  const cols = visibleColumns();
+
+  thead.innerHTML = "";
+  const trh = document.createElement("tr");
+  const thSno = document.createElement("th"); thSno.textContent = "S.No"; trh.appendChild(thSno);
+  cols.forEach(c=>{
+    const th = document.createElement("th");
+    th.textContent = c.label;
+    if(c.removable){
+      const rm = document.createElement("button");
+      rm.className = "rm-col"; rm.textContent = "✕"; rm.title = "Remove column";
+      rm.addEventListener("click", ()=>{
+        state.columns = state.columns.filter(x=>x.key!==c.key);
+        state.rows.forEach(r=>{ delete r.values[c.key]; });
+        renderTable(); renderPreview();
+      });
+      th.appendChild(rm);
+    }
+    trh.appendChild(th);
+  });
+  const thAction = document.createElement("th"); thAction.textContent=""; trh.appendChild(thAction);
+  thead.appendChild(trh);
+
+  tbody.innerHTML = "";
+  state.rows.forEach((row, idx)=>{
+    const tr = document.createElement("tr");
+    const tdNo = document.createElement("td"); tdNo.textContent = idx+1; tdNo.style.textAlign="center"; tdNo.style.padding="6px 4px"; tr.appendChild(tdNo);
+    cols.forEach(c=>{
+      const td = document.createElement("td");
+      const inp = document.createElement("input");
+      inp.type = "text";
+      inp.value = row.values[c.key] || "";
+      inp.addEventListener("input", ()=>{ row.values[c.key] = inp.value; renderPreview(); });
+      td.appendChild(inp);
+      tr.appendChild(td);
+    });
+    const tdRm = document.createElement("td");
+    if(state.rows.length > 1){
+      const rmBtn = document.createElement("button");
+      rmBtn.className = "rm-row"; rmBtn.textContent = "🗑"; rmBtn.title="Remove person";
+      rmBtn.addEventListener("click", ()=>{
+        state.rows.splice(idx,1); renderTable(); renderPreview();
+      });
+      tdRm.appendChild(rmBtn);
+    }
+    tr.appendChild(tdRm);
+    tbody.appendChild(tr);
+  });
+
+  renderColToggles();
+}
+
+$("addRowBtn").addEventListener("click", ()=>{ state.rows.push(blankRow()); renderTable(); renderPreview(); });
+
+$("addColBtn").addEventListener("click", ()=>{
+  const nameInput = $("newColName");
+  const name = nameInput.value.trim();
+  if(!name) return;
+  const key = "c_" + Date.now();
+  state.columns.push({key, label:name, removable:true, enabled:true});
+  state.rows.forEach(r=>{ r.values[key] = ""; });
+  nameInput.value = "";
+  renderTable(); renderPreview();
+});
+
+/* ---------- Closing line ---------- */
+$("footnote").value = state.footnote;
+$("footnote").addEventListener("input", e=>{ state.footnote = e.target.value; renderPreview(); });
+
+/* ---------- Speech to text ---------- */
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+document.querySelectorAll(".mic-btn").forEach(btn=>{
+  if(!SpeechRec){ btn.style.display = "none"; return; }
+  let recog = null, listening = false;
+  btn.addEventListener("click", ()=>{
+    const targetId = btn.getAttribute("data-target");
+    const targetEl = $(targetId);
+    if(listening){ recog && recog.stop(); return; }
+    recog = new SpeechRec();
+    recog.lang = "en-IN";
+    recog.interimResults = false;
+    recog.continuous = false;
+    recog.onstart = ()=>{ listening = true; btn.classList.add("listening"); };
+    recog.onerror = ()=>{ listening = false; btn.classList.remove("listening"); };
+    recog.onend = ()=>{ listening = false; btn.classList.remove("listening"); };
+    recog.onresult = (ev)=>{
+      const text = ev.results[0][0].transcript;
+      const sep = targetEl.value && !/\s$/.test(targetEl.value) ? " " : "";
+      targetEl.value = (targetEl.value || "") + sep + text;
+      targetEl.dispatchEvent(new Event("input"));
+    };
+    recog.start();
+  });
+});
+
+/* ===================== PREVIEW RENDERING ===================== */
+function esc(s){
+  return (s||"").toString().replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function fmtDate(d){
+  if(!d) return "____________";
+  const parts = d.split("-");
+  if(parts.length===3) return `${parts[2]}-${parts[1]}-${parts[0]}`;
+  return d;
+}
+window.fmtDate = fmtDate; // used inside REPORT_TYPES.legalheir.intro
+
+function renderPreview(){
+  const def = REPORT_TYPES[state.reportType];
+  const kind = state.reportType === "custom" && state.customTitle ? (state.customTitle + " of;") : def.kind;
+  const a = state.applicant;
+  const cols = visibleColumns();
+  const subtitle = def.subtitle(a, state);
+  const intro = def.intro(state);
+
+  const officeName = "Office of the Patwari Halqa" + (settings.villageName ? (" " + settings.villageName) : "");
+
+  let extraHtml = "";
+  def.extraFields.forEach(f=>{
+    const val = state.extra[f.id];
+    if(val && f.id!=="deceasedName" && f.id!=="deceasedParentage" && f.id!=="deceasedRelation" && f.id!=="dateOfDeath"){
+      extraHtml += `<div><strong>${esc(f.label)}:</strong> ${esc(f.type==="date"?fmtDate(val):val)}</div>`;
+    } else if(val && (f.id==="dateOfDeath")){
+      // already folded into intro sentence for legalheir; skip duplicate line
+    } else if(val && (f.id==="deceasedName"||f.id==="deceasedParentage"||f.id==="deceasedRelation")){
+      // folded into intro/subtitle; skip duplicate line
+    }
+  });
+
+  let tableHead = `<th>S.No</th>` + cols.map(c=>`<th>${esc(c.label)}</th>`).join("");
+  let tableBody = "";
+  const minRows = Math.max(state.rows.length, 3);
+  for(let idx=0; idx<minRows; idx++){
+    const r = state.rows[idx];
+    if(r){
+      tableBody += `<tr><td class="num">${idx+1}</td>` + cols.map(c=>`<td>${esc(r.values[c.key]||"")}</td>`).join("") + `</tr>`;
+    } else {
+      tableBody += `<tr><td class="num">${idx+1}</td>` + cols.map(()=>`<td>&nbsp;</td>`).join("") + `</tr>`;
+    }
+  }
+
+  const sigImg = settings.signature ? `<img class="sig" src="${settings.signature}">` : `<div style="height:16mm;"></div>`;
+  const sealImg = settings.seal ? `<img class="seal" src="${settings.seal}">` : "";
+  const officerLine = settings.officerName ? `<div class="name">${esc(settings.officerName)}</div>` : "";
+
+  const html = `
+    <div class="doc-head">
+      <div class="office">${esc(officeName)}</div>
+      <hr class="hr1">
+    </div>
+    <div class="doc-title-block">
+      <div class="kind">${esc(kind)}</div>
+      <div class="who">${esc(subtitle)}</div>
+      <hr class="hr2">
+    </div>
+    <div class="doc-body">
+      <p>${esc(intro)}</p>
+    </div>
+    ${extraHtml ? `<div class="doc-extra">${extraHtml}</div>` : ""}
+    <table class="doc-table">
+      <thead><tr>${tableHead}</tr></thead>
+      <tbody>${tableBody}</tbody>
+    </table>
+    <div class="doc-conclusion">${esc(state.footnote)}</div>
+    <div class="sign-block">
+      <div class="auth">
+        ${sigImg}
+        ${sealImg}
+        ${officerLine}
+        <div class="desig">${esc(settings.designation || "Patwari Halqa")}</div>
+        <div class="desig-line"></div>
+      </div>
+    </div>
+  `;
+  $("sheetInner").innerHTML = html;
+}
+
+/* ===================== ZOOM ===================== */
+let zoom = 100;
+function applyZoom(){
+  $("a4-shell").style.transform = `scale(${zoom/100})`;
+  $("zoomLevel").textContent = zoom + "%";
+}
+$("zoomIn").addEventListener("click", ()=>{ zoom = Math.min(150, zoom+10); applyZoom(); });
+$("zoomOut").addEventListener("click", ()=>{ zoom = Math.max(50, zoom-10); applyZoom(); });
+
+/* ===================== MOBILE TABS ===================== */
+$("tabFormBtn").addEventListener("click", ()=>{
+  $("colForm").classList.remove("hide-m"); $("colPreview").classList.add("hide-m");
+  $("tabFormBtn").classList.add("active"); $("tabPreviewBtn").classList.remove("active");
+});
+$("tabPreviewBtn").addEventListener("click", ()=>{
+  $("colPreview").classList.remove("hide-m"); $("colForm").classList.add("hide-m");
+  $("tabPreviewBtn").classList.add("active"); $("tabFormBtn").classList.remove("active");
+});
+function initMobileTabs(){
+  if(window.innerWidth <= 980){ $("colPreview").classList.add("hide-m"); }
+}
+
+/* ===================== PRINT ===================== */
+$("printBtn").addEventListener("click", ()=>{ window.print(); });
+
+/* ===================== RESET ===================== */
+$("resetBtn").addEventListener("click", ()=>{
+  if(!confirm("Clear all applicant, family and closing-line data for a fresh report? Office setup and signature/seal will be kept.")) return;
+  state.applicant = {name:"", parentageLabel:"S/o", parentage:"", village:""};
+  state.extra = {};
+  state.columns = cloneCols(state.reportType);
+  state.rows = [blankRow()];
+  state.footnote = REPORT_TYPES[state.reportType].conclusion;
+  ["a_name","a_parentage","a_village"].forEach(id=> $(id).value = "");
+  $("a_parentageLabel").value = "S/o";
+  $("footnote").value = state.footnote;
+  renderExtraFields(); renderTable(); renderPreview();
+});
+
+/* ===================== PDF GENERATION ===================== */
+function pdfReady(){ return !!(window.jspdf && window.jspdf.jsPDF); }
+
+$("pdfBtn").addEventListener("click", ()=>{
+  const statusEl = $("statusMsg");
+  if(!pdfReady()){
+    statusEl.className = "status-msg warn";
+    statusEl.textContent = "PDF engine could not load (needs internet on first use only). Use the Print button instead — choose \"Save as PDF\" in the print dialog.";
+    return;
+  }
+  try{
+    generatePdf();
+  }catch(err){
+    statusEl.className = "status-msg warn";
+    statusEl.textContent = "Could not generate PDF (" + err.message + "). Try the Print button instead.";
+  }
+});
+
+function generatePdf(){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:"mm", format:"a4", compress:true});
+  const pageW = doc.internal.pageSize.getWidth();
+  const marginX = 18;
+  let y = 20;
+
+  const def = REPORT_TYPES[state.reportType];
+  const kind = state.reportType === "custom" && state.customTitle ? (state.customTitle + " of;") : def.kind;
+  const a = state.applicant;
+  const cols = visibleColumns();
+  const subtitle = def.subtitle(a, state);
+  const intro = def.intro(state);
+
+  // Office head
+  doc.setFont("times","bolditalic"); doc.setFontSize(16); doc.setTextColor(26,44,78);
+  const officeHeading = "Office of the Patwari Halqa" + (settings.villageName ? (" " + settings.villageName) : "");
+  doc.text(officeHeading, pageW/2, y, {align:"center"});
+  y += 5;
+  doc.setDrawColor(30,30,30); doc.setLineWidth(0.4);
+  doc.line(marginX, y, pageW-marginX, y);
+  y += 9;
+
+  // title block
+  doc.setFont("times","bolditalic"); doc.setFontSize(13); doc.setTextColor(20,20,20);
+  doc.text(kind, pageW/2, y, {align:"center"});
+  y += 6;
+  doc.text(subtitle, pageW/2, y, {align:"center"});
+  y += 4;
+  doc.line(marginX, y, pageW-marginX, y);
+  y += 9;
+
+  // intro paragraph
+  doc.setFont("times","normal"); doc.setFontSize(11.5); doc.setTextColor(10,10,10);
+  const introLines = doc.splitTextToSize(intro, pageW - marginX*2);
+  doc.text(introLines, marginX, y);
+  y += introLines.length*5.5 + 4;
+
+  // extra fields not already folded into the intro/subtitle
+  const skipIds = ["deceasedName","deceasedParentage","deceasedRelation","dateOfDeath"];
+  def.extraFields.forEach(f=>{
+    const val = state.extra[f.id];
+    if(val && skipIds.indexOf(f.id) === -1){
+      doc.setFont("times","bold"); doc.setFontSize(10.5);
+      const label = f.label + ": ";
+      doc.text(label, marginX, y);
+      const lw = doc.getTextWidth(label);
+      doc.setFont("times","normal");
+      doc.text(f.type==="date"?fmtDate(val):val, marginX+lw, y);
+      y += 5.5;
+    }
+  });
+  y += 2;
+
+  // table (pad to at least 3 rows so the printed form has working space)
+  const head = [["S.No", ...cols.map(c=>c.label)]];
+  const rowCount = Math.max(state.rows.length, 3);
+  const body = [];
+  for(let i=0;i<rowCount;i++){
+    const r = state.rows[i];
+    body.push([String(i+1), ...cols.map(c=> r ? (r.values[c.key]||"") : "")]);
+  }
+  doc.autoTable({
+    startY: y,
+    head: head,
+    body: body,
+    margin: {left: marginX, right: marginX},
+    styles:{font:"times", fontSize:10, cellPadding:2.6, lineColor:[40,40,40], lineWidth:0.25, minCellHeight:8},
+    headStyles:{fillColor:[240,242,246], textColor:20, fontStyle:"bold", halign:"center", lineColor:[40,40,40], lineWidth:0.25},
+    theme:"grid"
+  });
+  y = doc.lastAutoTable.finalY + 8;
+
+  // closing line
+  if(y > doc.internal.pageSize.getHeight() - 55){ doc.addPage(); y = 20; }
+  doc.setFont("times","normal"); doc.setFontSize(11.5); doc.setTextColor(10,10,10);
+  const footLines = doc.splitTextToSize(state.footnote, pageW - marginX*2);
+  doc.text(footLines, marginX, y);
+  y += footLines.length*5.5 + 6;
+
+  // signature block — placed right after the closing line, not forced to page bottom
+  const pageH = doc.internal.pageSize.getHeight();
+  if(y > pageH - 45){ doc.addPage(); y = 25; }
+  const signY = y;
+  const authX = pageW - marginX - 50;
+  let imgY = signY;
+  if(settings.signature){
+    try{ doc.addImage(settings.signature, "JPEG", authX, imgY, 50, 16, undefined, "FAST"); }catch(e){}
+    imgY += 18;
+  }
+  if(settings.seal){
+    try{ doc.addImage(settings.seal, "JPEG", authX+12.5, imgY, 25, 25, undefined, "FAST"); }catch(e){}
+    imgY += 27;
+  } else {
+    imgY += 4;
+  }
+  if(settings.officerName){
+    doc.setFont("times","bold"); doc.setFontSize(11);
+    doc.text(settings.officerName, authX+25, imgY, {align:"center"});
+    imgY += 5.5;
+  }
+  doc.setFont("times","normal"); doc.setFontSize(11);
+  doc.setFont("times","italic");
+  doc.text(settings.designation || "Patwari Halqa", authX+25, imgY, {align:"center"});
+  imgY += 2;
+  doc.setLineWidth(0.3);
+  doc.line(authX+5, imgY, authX+45, imgY);
+
+  // finalize + size check
+  const blob = doc.output("blob");
+  const sizeKB = Math.round(blob.size/1024);
+  const nameSafe = (a.name || "report").trim().replace(/[^a-z0-9]+/gi,"_").slice(0,40) || "report";
+  const todayStr = new Date().toISOString().slice(0,10);
+  const filename = `${state.reportType}_${nameSafe}_${todayStr}.pdf`;
+  doc.save(filename);
+
+  const statusEl = $("statusMsg");
+  if(sizeKB > 500){
+    statusEl.className = "status-msg warn";
+    statusEl.textContent = `PDF generated (${sizeKB} KB) — above the 500 KB target. Try using a smaller/lighter signature or seal image.`;
+  } else {
+    statusEl.className = "status-msg ok";
+    statusEl.textContent = `PDF generated successfully (${sizeKB} KB).`;
+  }
+}
+
+/* ===================== INIT ===================== */
+function init(){
+  $("s_villageName").value = settings.villageName || "";
+  $("headingPreview").textContent = settings.villageName || "___";
+  $("s_officerName").value = settings.officerName || "";
+  $("s_designation").value = settings.designation || "";
+  refreshThumb($("sigThumb"), settings.signature);
+  refreshThumb($("sealThumb"), settings.seal);
+
+  renderExtraFields();
+  renderTable();
+  renderPreview();
+  applyZoom();
+  initMobileTabs();
+
+  if(!pdfReady()){
+    window.addEventListener("load", ()=>{
+      setTimeout(()=>{
+        if(!pdfReady()){
+          const statusEl = $("statusMsg");
+          statusEl.className = "status-msg warn";
+          statusEl.textContent = "PDF engine not loaded (no internet on first use). You can still use Print → Save as PDF.";
+        }
+      }, 2500);
+    });
+  }
+}
+init();
+
+})();
+</script>
+</body>
+</html>
